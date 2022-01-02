@@ -60,9 +60,9 @@ Mostly, this function is here to provide convenience; nearly the same behaviour 
 - #### `get_usage(exec_name: &str) -> String`
 
   Returns a usage string that is automatically generated based on the given executable name (usually the first argument passed to your application) and the already added positionals to the ArgParser. For example, for an application that is called using `./example` and that has two positionals with names `pos1` and `pos2`, the function would return the usage string:
-```
-"Usage: ./example <pos1> <pos2>"
-```
+  ```
+  "Usage: ./example <pos1> <pos2>"
+  ```
 
 - #### `get_help(exec_name: &str, indent_width: usize, line_width: usize) -> String`
 
