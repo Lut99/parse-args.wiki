@@ -16,22 +16,22 @@ See its [page](https://github.com/Lut99/parse-args/wiki/ArgDict-struct) for more
 
 ## Macros
 ### `get_args_from_env!()`
-Small macros that is shorthand for retrieving the environment arguments as a `Vec<String>`. Its result can directly be inputted in the [`parse()`]()-function of the [`ArgParser`](#ArgParser)
+Small macros that is shorthand for retrieving the environment arguments as a `Vec<String>`. Its result can directly be inputted in the [`parse()`](https://github.com/Lut99/parse-args/wiki/ArgParser-struct#parseargs-vecstring---argdict)-function of the [`ArgParser`](#ArgParser)
 
 ## Functions
 There are no separate functions provided by the Parse Args library.
 
 ## Constants
 ### `HELP_UID: &str`
-The UID which is used for the special 'help'-option. This is the value which you cannot use as UID for your own options if you intend to call [`add_help`]().  
+The UID which is used for the special 'help'-option. This is the value which you cannot use as UID for your own options if you intend to call [`add_help`](https://github.com/Lut99/parse-args/wiki/ArgParser-struct#add_help).  
 Its value is `"help"`.
 
 ### `HELP_SHORTNAME: &str`
-The shortname used for the special 'help'-option. You cannot use this shortname for your own options if you intend to call [`add_help`]().    
+The shortname used for the special 'help'-option. You cannot use this shortname for your own options if you intend to call [`add_help`](https://github.com/Lut99/parse-args/wiki/ArgParser-struct#add_help).    
 Its value is `"h"`.
 
 ### `HELP_LONGNAME: &str`
-The longname used for the special 'help'-option. You cannot use this longname for your own options if you intend to call [`add_help`]().    
+The longname used for the special 'help'-option. You cannot use this longname for your own options if you intend to call [`add_help`](https://github.com/Lut99/parse-args/wiki/ArgParser-struct#add_help).    
 Its value is `"help"`.
 
 ### `HELP_DESCRIPTION: &str`
