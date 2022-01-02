@@ -48,7 +48,7 @@ The [`add_help()`]() automatically adds a `--help` option with the default help 
 After you've defined all the positionals and options you want, you can starts to parse the arguments.
 
 ## Parsing the command line arguments
-The next step is parsing the command-line arguments. You can get them with ```std::env::args().collect::<Vec<String>>()```, or call the [`get_args_from_env()`]() macro defined in the Parse Args library:
+The next step is parsing the command-line arguments. You can get them with ```std::env::args().collect::<Vec<String>>()```, or call the [`get_args_from_env!()`]() macro defined in the Parse Args library:
 ```rust
 let args = get_args_from_env!();
 ```
