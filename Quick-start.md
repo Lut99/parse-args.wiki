@@ -9,7 +9,7 @@ let parser = ArgParser::new();
 ```
 This instance is used to define the positionals and options that should be parsed. It can be thought of as a particular set of arguments which we want to parse from the CLI.
 
-To add positionals or options to the parser, use [`add_pos()`]() or ['add_opt()']() respectively. They both require a number of arguments, shown below:
+To add positionals or options to the parser, use [`add_pos()`]() or [`add_opt()`]() respectively. They both require a number of arguments, shown below:
 > `add_pos(uid: &str, name: &str, description: &str)`  
 > - `uid`: A unique identifier that can be used to reference this positional later down the line.
 > - `name`: The 'name' of the positional, as shown to the user in the help string.
@@ -77,4 +77,50 @@ if dict.has_help() {
 If the [`has_help()`]()-function returns true, that means that you called `use_help()` on the parser and that the user gave us `-h` or `--help`. In that case, the parser has already printed the help string, and the user expects the program to quit; which is what you have to do manually.
 
 ## Retrieving values
-With the arguments parsed, it is now time to reap the fruits. 
+With the arguments parsed, it is now time to finally get the parsed values.
+
+To get a positional value, simply call [`get_pos()`]() of the ArgDict structure with the UID of the positional you want to retrieve. You get an Option back, which is either a String with the positional's value, or None if that positional wasn't given by the user. Thus, to retrieve:
+```rust
+let pos_val = dict.get_pos("user_name");
+// Unwrap the Option as either the string value or some default string
+println!("The user's name: {}", pos_val.unwrap_or(String::from("<unknown>")));
+```
+Note that `get_pos()` always returns somethings if `has_pos()` for that UID returns true (useful with `unwrap()`).
+
+For options, the procedure is exactly the same, except that it is done using [`get_opt()`]().
+
+## Complete example
+A very small example program that reads a string name and age from the user from the CLI would look as follows:
+```rust
+fn main() {
+    // Create the parser with the name and age arguments
+    let parser = ArgParser::new();
+    parser.add_pos("user_name", "name", "Your own name.");
+    parser.add_opt("user_age", "a", "age", 1, 1, "<number>", "The number of years since you've been born.");
+
+    // Parse the arguments and check if it went successful
+    let dict = parser.parse(get_args_from_env!());
+    if dict.has_errors() {
+        dict.print_errors();
+        return;
+    }
+    if dict.has_help() {
+        return;
+    }
+    if dict.has_warnings() {
+       dict.print_warnings();
+    }
+
+    // Retrieve the arguments; for example purposes, name is optional but age is not
+    let name = dict.get_pos("user_name").unwrap_or("<unknown>");
+    if !dict.has_opt("user_age") {
+        eprintln!("Missing mandatory option '--age'.");
+        return;
+    }
+    let age = dict.get_opt("user_age");
+
+    // Print the results!
+    println!("Hello, {}! You are {} years old!", name, age);
+}
+```
+Remember, however, that the parsed values are always `String`s. If you want it in other types, such as integers or floats, take a look at the [Parse Args Values](https://github.com/Lut99/parse-args-values) library.
