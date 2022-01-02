@@ -41,6 +41,22 @@ Finally, the `description` is used when generating help strings for this collect
   When called, tells the parser to add a special "help"-option that the user can call to see the possible command line arguments. The option will have the default uid, shortname, longname and description as given by the respective [constants](https://github.com/Lut99/parse-args/wiki/Overview#Constants).  
 Mostly, this function is here to provide convenience; nearly the same behaviour can be replicated using [`add_opt()`](#add_optuid-str-shortname-str-longname-str-min_n_values-usize-max_n_values-usize-param_description-str-description-str) with the same arguments and printing the result of [`get_help()`]() when it is given. However, one important difference is that this way lets the parser ignore any errors that have occurred when `--help` is given, and instead immediately prints the help string. This provides a more smooth user experience when they don't understand how to use the arguments, and is recommended when you don't need to deviate from the standard help string and option.
 
+- #### `get_index(uid: &str) -> usize`
+
+  Returns the index of the positional with the given `uid`. Note that this function `panic!`s if it doesn't exist, so be sure to only correct and added identifiers.
+
+- #### `get_name(uid: &str) -> &str`
+
+  Returns the name of the positional with the given `uid`. Note that this function `panic!`s if it doesn't exist, so be sure to only correct and added identifiers.
+
+- #### `get_shortname(uid: &str) -> &str`
+
+  Returns the shortname of the option with the given `uid`. Note that this function `panic!`s if it doesn't exist, so be sure to only correct and added identifiers.
+
+- #### `get_longname(uid: &str) -> &str`
+
+  Returns the longname of the option with the given `uid`. Note that this function `panic!`s if it doesn't exist, so be sure to only correct and added identifiers.
+
 - #### `get_usage(exec_name: &str) -> String`
 
   Returns a usage string that is automatically generated based on the given executable name (usually the first argument passed to your application) and the already added positionals to the ArgParser. For example, for an application that is called using `./example` and that has two positionals with names `pos1` and `pos2`, the function would return the usage string:
